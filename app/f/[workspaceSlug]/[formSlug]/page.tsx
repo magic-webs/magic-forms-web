@@ -80,8 +80,13 @@ export default function PublicFormPage() {
   // Handed to the submission as-is: the server decides whether it counts, and
   // nothing on the page ever shows it.
   const linkToken = readLinkToken(search);
+  const linkStatus = useQuery(
+    api.publicForms.linkStatus,
+    linkToken ? { workspaceSlug, formSlug, link: linkToken } : "skip",
+  );
+  const linkReady = !linkToken || linkStatus !== undefined;
 
-  const live = schema && schema.form.status === "published";
+  const live = schema && schema.form.status === "published" && linkReady;
 
   /**
    * Everything that is not the live form — loading, missing, closed — is a
@@ -91,7 +96,8 @@ export default function PublicFormPage() {
   const message = (
     <div className="flex flex-1 flex-col px-4 py-10 sm:px-6">
       <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center">
-        {schema === undefined && (
+        {(schema === undefined ||
+          (schema && schema.form.status === "published" && !linkReady)) && (
           <div className="flex flex-col gap-5">
             <Skeleton className="h-8 w-2/3" />
             <Skeleton className="h-4 w-full" />
@@ -190,6 +196,7 @@ export default function PublicFormPage() {
             brand={<PoweredBy />}
             prefill={prefill}
             linkToken={linkToken}
+            link={linkStatus}
           />
         ) : (
           message

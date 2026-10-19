@@ -246,6 +246,8 @@ async function readLinkBody(
   data: Record<string, unknown>;
   ref: unknown;
   whatsapp: unknown;
+  singleUse: unknown;
+  returnUrl: unknown;
 } | null> {
   let body: unknown;
   try {
@@ -263,10 +265,12 @@ async function readLinkBody(
       data: nested as Record<string, unknown>,
       ref: record.ref,
       whatsapp: record.whatsapp,
+      singleUse: record.singleUse,
+      returnUrl: record.returnUrl,
     };
   }
-  const { ref, whatsapp, ...bare } = record;
-  return { data: bare, ref, whatsapp };
+  const { ref, whatsapp, singleUse, returnUrl, ...bare } = record;
+  return { data: bare, ref, whatsapp, singleUse, returnUrl };
 }
 
 const REF_RULE = "`ref` must be 1-128 characters of A-Z, a-z, 0-9, _ or -.";
@@ -285,6 +289,56 @@ function readWhatsApp(raw: unknown): string | undefined | null {
   return typeof raw === "string" ? normaliseWhatsApp(raw) : null;
 }
 
+const RETURN_URL_RULE = "`returnUrl` must be an http(s) URL.";
+const SINGLE_USE_RULE = "`singleUse` must be true or false.";
+
+/** The caller's `returnUrl`: `undefined` when none was sent, `null` when unusable. */
+function readReturnUrl(raw: unknown): string | undefined | null {
+  if (raw === undefined || raw === null || raw === "") return undefined;
+  if (typeof raw !== "string" || raw.length > 2048) return null;
+  try {
+    const url = new URL(raw);
+    return url.protocol === "https:" || url.protocol === "http:" ? url.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
+function readSingleUse(raw: unknown): boolean | undefined | null {
+  if (raw === undefined || raw === null) return undefined;
+  return typeof raw === "boolean" ? raw : null;
+}
+
+type LinkOptions = {
+  ref?: string;
+  whatsapp?: string;
+  singleUse?: boolean;
+  returnUrl?: string;
+};
+
+function readLinkOptions(
+  body: NonNullable<Awaited<ReturnType<typeof readLinkBody>>>,
+): { ok: true; options: LinkOptions } | { ok: false; error: string } {
+  const ref = readRef(body.ref);
+  if (ref === null) return { ok: false, error: REF_RULE };
+  const whatsapp = readWhatsApp(body.whatsapp);
+  if (whatsapp === null) return { ok: false, error: WHATSAPP_RULE };
+  const singleUse = readSingleUse(body.singleUse);
+  if (singleUse === null) return { ok: false, error: SINGLE_USE_RULE };
+  const returnUrl = readReturnUrl(body.returnUrl);
+  if (returnUrl === null) return { ok: false, error: RETURN_URL_RULE };
+  return { ok: true, options: { ref, whatsapp, singleUse, returnUrl } };
+}
+
+function needsLinkToken(options: LinkOptions): boolean {
+  return (
+    options.ref !== undefined ||
+    options.whatsapp !== undefined ||
+    options.singleUse === true ||
+    options.returnUrl !== undefined
+  );
+}
+
 /**
  * `GET  /api/v1/links/form/{workspaceSlug}/{formSlug}` — the link, and every
  *       field a link may fill in.
@@ -293,7 +347,9 @@ function readWhatsApp(raw: unknown): string | undefined | null {
  *       `"ref": "..."` and the link also carries an `mf_link` token, so the
  *       response it produces comes back with `externalRef` set to that ref.
  *       Add `"whatsapp": "+91..."` and that number is recorded on the
- *       response too, whether or not the form asks for one.
+ *       response too, whether or not the form asks for one. `"singleUse":
+ *       true` lets the link take one response, and `"returnUrl"` is where
+ *       the person is sent once they have submitted.
  *
  * Both require `Authorization: Bearer mf_live_...`.
  */
@@ -342,10 +398,9 @@ const formLinkHandler = httpAction(async (ctx, request) => {
 
   const body = await readLinkBody(request);
   if (!body) return json({ error: "Request body must be a JSON object." }, 400);
-  const ref = readRef(body.ref);
-  if (ref === null) return json({ error: REF_RULE }, 400);
-  const whatsapp = readWhatsApp(body.whatsapp);
-  if (whatsapp === null) return json({ error: WHATSAPP_RULE }, 400);
+  const read = readLinkOptions(body);
+  if (!read.ok) return json({ error: read.error }, 400);
+  const { options } = read;
 
   const { params, issues } = buildPrefillParams(target.fields, body.data);
   if (issues.length > 0) {
@@ -354,20 +409,21 @@ const formLinkHandler = httpAction(async (ctx, request) => {
 
   // Neither the ref nor the number goes in the URL — only a token pointing
   // at them.
-  const link: [string, string][] =
-    ref === undefined && whatsapp === undefined
-      ? []
-      : [
-          [
-            LINK_PARAM,
-            await ctx.runMutation(internal.api.createFormLink, {
-              workspaceId: auth.workspaceId,
-              formId: target.form.id,
-              externalRef: ref,
-              whatsapp,
-            }),
-          ],
-        ];
+  const link: [string, string][] = needsLinkToken(options)
+    ? [
+        [
+          LINK_PARAM,
+          await ctx.runMutation(internal.api.createFormLink, {
+            workspaceId: auth.workspaceId,
+            formId: target.form.id,
+            externalRef: options.ref,
+            whatsapp: options.whatsapp,
+            singleUse: options.singleUse,
+            returnUrl: options.returnUrl,
+          }),
+        ],
+      ]
+    : [];
 
   return json({
     form: target.form,
@@ -457,10 +513,9 @@ const groupLinkHandler = httpAction(async (ctx, request) => {
 
   const body = await readLinkBody(request);
   if (!body) return json({ error: "Request body must be a JSON object." }, 400);
-  const ref = readRef(body.ref);
-  if (ref === null) return json({ error: REF_RULE }, 400);
-  const whatsapp = readWhatsApp(body.whatsapp);
-  if (whatsapp === null) return json({ error: WHATSAPP_RULE }, 400);
+  const read = readLinkOptions(body);
+  if (!read.ok) return json({ error: read.error }, 400);
+  const { options } = read;
 
   const { params, issues } = buildPrefillParams(accepts, body.data);
   if (issues.length > 0) {
@@ -469,20 +524,21 @@ const groupLinkHandler = httpAction(async (ctx, request) => {
 
   // One token for the whole group: it rides through the chooser, and is also
   // on every direct link below, so whichever form is submitted claims it.
-  const link: [string, string][] =
-    ref === undefined && whatsapp === undefined
-      ? []
-      : [
-          [
-            LINK_PARAM,
-            await ctx.runMutation(internal.api.createFormLink, {
-              workspaceId: auth.workspaceId,
-              groupId: target.groupId,
-              externalRef: ref,
-              whatsapp,
-            }),
-          ],
-        ];
+  const link: [string, string][] = needsLinkToken(options)
+    ? [
+        [
+          LINK_PARAM,
+          await ctx.runMutation(internal.api.createFormLink, {
+            workspaceId: auth.workspaceId,
+            groupId: target.groupId,
+            externalRef: options.ref,
+            whatsapp: options.whatsapp,
+            singleUse: options.singleUse,
+            returnUrl: options.returnUrl,
+          }),
+        ],
+      ]
+    : [];
 
   const query = toQueryString([...params, ...link]);
   return json({

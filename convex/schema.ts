@@ -284,6 +284,11 @@ export default defineSchema({
     /** Absent on a link built with only a WhatsApp number. */
     externalRef: v.optional(v.string()),
     whatsapp: v.optional(v.string()),
+    /** Accepts one submission; later ones are turned away. */
+    singleUse: v.optional(v.boolean()),
+    /** Where the person goes after submitting — back to the chat that sent it. */
+    returnUrl: v.optional(v.string()),
+    usedAt: v.optional(v.number()),
     createdAt: v.number(),
   })
     .index("by_token", ["token"])

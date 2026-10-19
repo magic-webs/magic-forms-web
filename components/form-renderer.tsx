@@ -192,6 +192,14 @@ type Props = {
    * link's reference, or ignores it.
    */
   linkToken?: string;
+  /** What the server knows about `linkToken`, once it is known. */
+  link?: LinkStatus | null;
+};
+
+export type LinkStatus = {
+  singleUse: boolean;
+  used: boolean;
+  returnUrl: string | null;
 };
 
 export function FormRenderer({
@@ -201,6 +209,7 @@ export function FormRenderer({
   brand,
   prefill,
   linkToken,
+  link,
 }: Props) {
   const submit = useMutation(api.publicForms.submit);
   const generateUploadUrl = useMutation(api.publicForms.generateUploadUrl);
@@ -418,7 +427,8 @@ export function FormRenderer({
         </h2>
         <p className="text-sm text-muted-foreground">{done.message}</p>
       </div>
-      {(preview || schema.form.settings.allowMultipleSubmissions) && (
+      {(preview ||
+        (schema.form.settings.allowMultipleSubmissions && !link?.singleUse)) && (
         <Button
           variant="outline"
           onClick={() => {
@@ -443,6 +453,41 @@ export function FormRenderer({
     ) : (
       <Card className="w-full">
         <CardContent className="py-10">{successPanel}</CardContent>
+      </Card>
+    );
+  }
+
+  if (link?.used && !preview) {
+    const usedPanel = (
+      <div className="flex flex-col items-center gap-4 text-center">
+        <span className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
+          <HugeiconsIcon
+            icon={CheckmarkCircle02Icon}
+            className="size-6"
+            strokeWidth={2}
+          />
+        </span>
+        <div className="flex flex-col gap-1.5">
+          <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
+            Already submitted
+          </h2>
+          <p className="text-sm text-muted-foreground">
+            This form has already been submitted. Your answers are with{" "}
+            {schema.workspace.name}.
+          </p>
+        </div>
+        {link.returnUrl && (
+          <Button nativeButton={false} render={<a href={link.returnUrl} />}>
+            Back to chat
+          </Button>
+        )}
+      </div>
+    );
+    return fullScreen ? (
+      <FullScreenPanel brand={brand}>{usedPanel}</FullScreenPanel>
+    ) : (
+      <Card className="w-full">
+        <CardContent className="py-10">{usedPanel}</CardContent>
       </Card>
     );
   }

@@ -367,6 +367,7 @@ export async function submitToForm(
     externalRef?: string;
     /** From the same row, and just as trusted. */
     whatsapp?: string;
+    returnUrl?: string;
   },
 ): Promise<typeof submitResult.type> {
   if (args.form.status !== "published") {
@@ -469,7 +470,7 @@ export async function submitToForm(
     submissionId,
     successTitle: args.form.settings.successTitle,
     successMessage: args.form.settings.successMessage,
-    redirectUrl: args.form.settings.redirectUrl ?? null,
+    redirectUrl: args.returnUrl ?? args.form.settings.redirectUrl ?? null,
   };
 }
 
@@ -506,7 +507,13 @@ export const submit = mutation({
       resolved.form,
       args.link,
     );
-    return await submitToForm(ctx, {
+    if (link?.singleUse && link.usedAt !== undefined) {
+      return {
+        ok: false,
+        issues: [{ key: "_form", message: ALREADY_SUBMITTED }],
+      };
+    }
+    const result = await submitToForm(ctx, {
       workspace: resolved.workspace,
       form: resolved.form,
       data: args.data,
@@ -516,25 +523,60 @@ export const submit = mutation({
       referrer: args.referrer,
       externalRef: link?.externalRef,
       whatsapp: link?.whatsapp,
+      returnUrl: link?.returnUrl,
     });
+    if (result.ok && link?.singleUse) {
+      await ctx.db.patch("formLinks", link._id, { usedAt: Date.now() });
+    }
+    return result;
+  },
+});
+
+const ALREADY_SUBMITTED = "This form has already been submitted.";
+
+/** Whether the page's `mf_link` takes one response, and whether it has had it. */
+export const linkStatus = query({
+  args: {
+    workspaceSlug: v.string(),
+    formSlug: v.string(),
+    link: v.string(),
+  },
+  returns: v.union(
+    v.null(),
+    v.object({
+      singleUse: v.boolean(),
+      used: v.boolean(),
+      returnUrl: v.union(v.string(), v.null()),
+    }),
+  ),
+  handler: async (ctx, args) => {
+    const resolved = await resolveForm(ctx, args.workspaceSlug, args.formSlug);
+    if (!resolved) return null;
+    const link = await linkFor(ctx, resolved.workspace, resolved.form, args.link);
+    if (!link) return null;
+    return {
+      singleUse: link.singleUse === true,
+      used: link.singleUse === true && link.usedAt !== undefined,
+      returnUrl: link.returnUrl ?? null,
+    };
   },
 });
 
 /**
- * What an `mf_link` token stands for — the caller's `ref` and the WhatsApp
- * number the link was sent to — when the token was minted for this form, or
- * for the group the form sits in.
+ * The `formLinks` row behind an `mf_link` token, when the token was minted
+ * for this form, or for the group the form sits in.
  *
  * Anything else — unknown, another workspace's, another form's — is ignored
  * rather than rejected: the token only labels a response, and a stale or
  * mangled link must never be the reason someone's answers are turned away.
+ * The one exception is a single-use link that has already been used.
  */
 async function linkFor(
-  ctx: MutationCtx,
+  ctx: QueryCtx | MutationCtx,
   workspace: Doc<"workspaces">,
   form: Doc<"forms">,
   token: string | undefined,
-): Promise<{ externalRef?: string; whatsapp?: string } | null> {
+): Promise<Doc<"formLinks"> | null> {
   // Minted tokens are 32 characters; anything far off that is not one of ours.
   if (!token || token.length < 16 || token.length > 128) return null;
   const link = await ctx.db
@@ -545,7 +587,5 @@ async function linkFor(
   const matches =
     link.formId === form._id ||
     (link.groupId !== undefined && link.groupId === form.groupId);
-  return matches
-    ? { externalRef: link.externalRef, whatsapp: link.whatsapp }
-    : null;
+  return matches ? link : null;
 }

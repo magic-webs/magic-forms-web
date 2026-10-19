@@ -229,6 +229,8 @@ export const createFormLink = internalMutation({
     groupId: v.optional(v.id("formGroups")),
     externalRef: v.optional(v.string()),
     whatsapp: v.optional(v.string()),
+    singleUse: v.optional(v.boolean()),
+    returnUrl: v.optional(v.string()),
   },
   returns: v.string(),
   handler: async (ctx, args) => {
@@ -240,6 +242,8 @@ export const createFormLink = internalMutation({
       groupId: args.groupId,
       externalRef: args.externalRef,
       whatsapp: args.whatsapp,
+      singleUse: args.singleUse || undefined,
+      returnUrl: args.returnUrl,
       createdAt: Date.now(),
     });
     return token;
