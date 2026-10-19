@@ -275,7 +275,7 @@ async function readLinkBody(
 
 const REF_RULE = "`ref` must be 1-128 characters of A-Z, a-z, 0-9, _ or -.";
 const WHATSAPP_RULE =
-  "`whatsapp` must be a phone number with its country code, e.g. +919876543210.";
+  "`whatsapp` must be a phone number with its country code, e.g. 919876543210.";
 
 /** The caller's `ref`: `undefined` when none was sent, `null` when unusable. */
 function readRef(raw: unknown): string | undefined | null {
@@ -346,7 +346,7 @@ function needsLinkToken(options: LinkOptions): boolean {
  *       values applied: `{ "data": { "full_name": "Asha Menon" } }`. Add
  *       `"ref": "..."` and the link also carries an `mf_link` token, so the
  *       response it produces comes back with `externalRef` set to that ref.
- *       Add `"whatsapp": "+91..."` and that number is recorded on the
+ *       Add `"whatsapp": "91..."` and that number is recorded on the
  *       response too, whether or not the form asks for one. `"singleUse":
  *       true` lets the link take one response, and `"returnUrl"` is where
  *       the person is sent once they have submitted.

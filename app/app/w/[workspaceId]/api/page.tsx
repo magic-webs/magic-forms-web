@@ -453,7 +453,7 @@ export default function ApiKeysPage() {
                   </p>
                   <p>
                     Sending the link on WhatsApp? Add{" "}
-                    <code className="font-mono">{'"whatsapp": "+919876543210"'}</code>{" "}
+                    <code className="font-mono">{'"whatsapp": "919876543210"'}</code>{" "}
                     and that number is saved with every response through the
                     link — in Responses, the CSV, the webhook and the message —
                     even when the form has no phone field.
