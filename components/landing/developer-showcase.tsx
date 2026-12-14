@@ -85,10 +85,10 @@ export function DeveloperShowcase() {
         setActive(v);
         setCopied(false);
       }}
-      className="min-w-0"
+      className="w-full min-w-0"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <TabsList>
+        <TabsList className="max-w-full overflow-x-auto">
           {TABS.map((tab) => (
             <TabsTrigger key={tab.value} value={tab.value}>
               {tab.label}
@@ -113,8 +113,8 @@ export function DeveloperShowcase() {
       {TABS.map((tab) => (
         <TabsContent key={tab.value} value={tab.value} className="mf-tab-panel mt-2 min-w-0">
           <Card className="overflow-hidden border-border/80 bg-background py-0 shadow-sm">
-            <div className="flex items-center justify-between gap-3 border-b bg-muted/40 px-4 py-2">
-              <span className="truncate font-mono text-[11px] text-muted-foreground">
+            <div className="flex min-w-0 items-center justify-between gap-3 border-b bg-muted/40 px-3.5 py-2 sm:px-4">
+              <span className="min-w-0 flex-1 truncate font-mono text-[11px] text-muted-foreground">
                 {tab.meta}
               </span>
               <Badge variant="secondary" className="shrink-0 font-mono text-[10px] font-normal">
@@ -122,7 +122,7 @@ export function DeveloperShowcase() {
               </Badge>
             </div>
             <div className="overflow-x-auto">
-              <pre className="p-4 text-[12.5px] leading-6">
+              <pre className="p-3.5 text-[11.5px] leading-5.5 sm:p-4 sm:text-[12.5px] sm:leading-6">
                 <code className="font-mono text-foreground">{tab.code}</code>
               </pre>
             </div>

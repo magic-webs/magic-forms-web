@@ -50,7 +50,24 @@
 
   @container (max-width: 599px) {
     & .mf-b-grid {
-      --pad: 22px;
+      --pad: 20px;
+    }
+  }
+
+  @container (max-width: 400px) {
+    & .mf-b-grid {
+      --pad: 18px;
+      grid-template-rows: 376px 266px 298px 298px 298px 240px;
+    }
+
+    & .mf-b-copy {
+      padding-top: 20px;
+      font-size: 15.5px;
+      line-height: 22px;
+    }
+
+    & .mf-b-stat-num {
+      font-size: 56px;
     }
   }
 

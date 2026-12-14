@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { Alert02Icon } from "@hugeicons/core-free-icons";
+import { Alert02Icon, ArrowRight02Icon } from "@hugeicons/core-free-icons";
 
 import { useSession } from "@/components/providers";
 import { readError } from "@/lib/format";
@@ -14,6 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Spinner } from "@/components/ui/spinner";
+import { PasswordInput } from "../_components/auth-ui";
 
 export default function SignInPage() {
   const router = useRouter();
@@ -41,16 +42,16 @@ export default function SignInPage() {
   }
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-2">
-        <h1 className="text-2xl font-semibold tracking-tight">Welcome back</h1>
+    <div className="mf-tab-panel flex flex-col gap-5">
+      <div className="flex flex-col gap-1">
+        <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">Welcome back</h1>
         <p className="text-sm text-muted-foreground">
-          Sign in to your workspaces and keep building.
+          Sign in to your workspaces.
         </p>
       </div>
 
       {error && (
-        <Alert variant="destructive">
+        <Alert variant="destructive" className="mf-alert-enter">
           <HugeiconsIcon icon={Alert02Icon} className="size-4" strokeWidth={2} />
           <AlertTitle>Sign in failed</AlertTitle>
           <AlertDescription>{error}</AlertDescription>
@@ -66,6 +67,7 @@ export default function SignInPage() {
             autoComplete="email"
             required
             placeholder="you@company.com"
+            className="h-11 rounded-lg px-3 sm:h-10"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
@@ -73,9 +75,8 @@ export default function SignInPage() {
 
         <div className="flex flex-col gap-2">
           <Label htmlFor="password">Password</Label>
-          <Input
+          <PasswordInput
             id="password"
-            type="password"
             autoComplete="current-password"
             required
             placeholder="••••••••"
@@ -84,9 +85,17 @@ export default function SignInPage() {
           />
         </div>
 
-        <Button type="submit" size="lg" disabled={submitting} className="mt-1">
+        <Button
+          type="submit"
+          size="lg"
+          disabled={submitting}
+          className="mf-3d mt-1 h-11 w-full cursor-pointer font-medium sm:h-10"
+        >
           {submitting && <Spinner />}
           {submitting ? "Signing in…" : "Sign in"}
+          {!submitting && (
+            <HugeiconsIcon icon={ArrowRight02Icon} className="size-4" strokeWidth={2} />
+          )}
         </Button>
       </form>
 

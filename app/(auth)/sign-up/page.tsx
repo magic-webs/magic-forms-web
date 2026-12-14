@@ -4,7 +4,11 @@ import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { Alert02Icon } from "@hugeicons/core-free-icons";
+import {
+  Alert02Icon,
+  ArrowRight02Icon,
+  CheckmarkCircle02Icon,
+} from "@hugeicons/core-free-icons";
 
 import { useSession } from "@/components/providers";
 import { readError } from "@/lib/format";
@@ -14,6 +18,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Spinner } from "@/components/ui/spinner";
+import { PasswordInput } from "../_components/auth-ui";
 
 export default function SignUpPage() {
   const router = useRouter();
@@ -48,18 +53,18 @@ export default function SignUpPage() {
   }
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-2">
-        <h1 className="text-2xl font-semibold tracking-tight">
+    <div className="mf-tab-panel flex flex-col gap-5">
+      <div className="flex flex-col gap-1">
+        <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">
           Create your workspace
         </h1>
         <p className="text-sm text-muted-foreground">
-          One account, one company workspace, forms straight away.
+          Start building calm forms in seconds.
         </p>
       </div>
 
       {error && (
-        <Alert variant="destructive">
+        <Alert variant="destructive" className="mf-alert-enter">
           <HugeiconsIcon icon={Alert02Icon} className="size-4" strokeWidth={2} />
           <AlertTitle>Could not sign you up</AlertTitle>
           <AlertDescription>{error}</AlertDescription>
@@ -74,17 +79,22 @@ export default function SignUpPage() {
             autoComplete="name"
             required
             placeholder="Ada Lovelace"
+            className="h-11 rounded-lg px-3 sm:h-10"
             value={name}
             onChange={(e) => setName(e.target.value)}
           />
         </div>
 
         <div className="flex flex-col gap-2">
-          <Label htmlFor="company">Company / workspace name</Label>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <Label htmlFor="company">Company / workspace name</Label>
+            <span className="text-[11px] text-muted-foreground">Optional</span>
+          </div>
           <Input
             id="company"
             autoComplete="organization"
             placeholder="Acme Inc"
+            className="h-11 rounded-lg px-3 sm:h-10"
             value={company}
             onChange={(e) => setCompany(e.target.value)}
           />
@@ -101,6 +111,7 @@ export default function SignUpPage() {
             autoComplete="email"
             required
             placeholder="you@company.com"
+            className="h-11 rounded-lg px-3 sm:h-10"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
@@ -108,9 +119,8 @@ export default function SignUpPage() {
 
         <div className="flex flex-col gap-2">
           <Label htmlFor="password">Password</Label>
-          <Input
+          <PasswordInput
             id="password"
-            type="password"
             autoComplete="new-password"
             required
             minLength={8}
@@ -120,11 +130,32 @@ export default function SignUpPage() {
           />
         </div>
 
-        <Button type="submit" size="lg" disabled={submitting} className="mt-1">
+        <Button
+          type="submit"
+          size="lg"
+          disabled={submitting}
+          className="mf-3d mt-1 h-11 w-full cursor-pointer font-medium sm:h-10"
+        >
           {submitting && <Spinner />}
           {submitting ? "Creating workspace…" : "Create workspace"}
+          {!submitting && (
+            <HugeiconsIcon icon={ArrowRight02Icon} className="size-4" strokeWidth={2} />
+          )}
         </Button>
       </form>
+
+      <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs text-muted-foreground">
+        {["Free to start", "No credit card", "Ready in seconds"].map((item) => (
+          <span key={item} className="flex items-center gap-1.5">
+            <HugeiconsIcon
+              icon={CheckmarkCircle02Icon}
+              className="size-3.5 text-primary"
+              strokeWidth={2}
+            />
+            {item}
+          </span>
+        ))}
+      </div>
 
       <Separator />
 

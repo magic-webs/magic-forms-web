@@ -42,26 +42,26 @@ const WORKFLOW_STEPS = [
   {
     step: "01",
     icon: Building02Icon,
-    title: "Create your workspace",
-    body: "Set up a dedicated home for your company or client and invite teammates as owners, admins, editors, or viewers.",
+    title: "Create a workspace",
+    body: "Set up a home for your team and invite editors or viewers.",
   },
   {
     step: "02",
     icon: Layers01Icon,
-    title: "Design a guided flow",
-    body: "Pick from 23 ready-made inputs, split long forms into calm steps, and show follow-up questions only when they apply.",
+    title: "Design guided steps",
+    body: "Use 23 field types and show follow-ups only when they apply.",
   },
   {
     step: "03",
     icon: Link03Icon,
-    title: "Share one clean link",
-    body: "Publish a single form, bundle several behind one group chooser page, or send a prefilled link with hidden context.",
+    title: "Share one link",
+    body: "Publish one form, a group chooser page, or a prefilled link.",
   },
   {
     step: "04",
     icon: Analytics01Icon,
     title: "Review & automate",
-    body: "Watch responses arrive live, copy WhatsApp-ready summaries, export CSVs, or notify your backend automatically.",
+    body: "Watch live responses, share WhatsApp summaries, or export CSVs.",
   },
 ];
 
@@ -70,19 +70,19 @@ const HIGHLIGHTS = [
     icon: FolderLibraryIcon,
     title: "One link for multiple forms",
     subtitle: "Form groups",
-    body: "Bundle related forms—like sales, support, and vendor onboarding—into one clean chooser page so visitors pick what fits.",
+    body: "Bundle sales, support, and onboarding forms into one clean chooser page.",
   },
   {
     icon: Message01Icon,
-    title: "Answers ready for WhatsApp",
-    subtitle: "Instant summaries & receipt links",
-    body: "Every submission creates a clean text summary and a private magic link you can read or forward on the go in one tap.",
+    title: "WhatsApp-ready summaries",
+    subtitle: "Instant receipts",
+    body: "Every submission generates a clean text summary and private receipt link.",
   },
   {
     icon: Shield01Icon,
-    title: "Clean, validated data every time",
-    subtitle: "Browser & server checks",
-    body: "Required fields, min/max limits, regex rules, and file size caps run live as people type—and again before saving.",
+    title: "Validated every time",
+    subtitle: "Live & server checks",
+    body: "Required fields, regex rules, and file limits run live and before saving.",
   },
 ];
 
@@ -91,10 +91,12 @@ export default function LandingPage() {
     <div id="top" className="flex flex-1 flex-col bg-background text-foreground">
       {/* ---------- nav ---------- */}
       <header className="sticky top-0 z-40 border-b bg-background/85 backdrop-blur-md">
-        <nav className="mx-auto flex h-14 w-full max-w-6xl items-center gap-3 px-4 sm:px-6">
-          <Link href="/" className="flex items-center gap-2.5">
+        <nav className="mx-auto flex h-14 w-full max-w-6xl items-center gap-2 px-4 sm:gap-3 sm:px-6">
+          <Link href="/" className="flex shrink-0 items-center gap-2 sm:gap-2.5">
             <Logo size={28} priority />
-            <span className="text-sm font-semibold tracking-tight">Magic Forms</span>
+            <span className="whitespace-nowrap text-sm font-semibold tracking-tight">
+              Magic Forms
+            </span>
           </Link>
 
           <div className="ml-4 hidden items-center gap-1 md:flex">
@@ -136,12 +138,12 @@ export default function LandingPage() {
             </Button>
           </div>
 
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
             <Button
               nativeButton={false}
               variant="ghost"
               size="sm"
-              className="mf-press"
+              className="mf-press px-2.5 sm:px-3"
               render={<Link href="/sign-in" />}
             >
               Sign in
@@ -149,17 +151,21 @@ export default function LandingPage() {
             <Button
               nativeButton={false}
               size="sm"
-              className="mf-3d"
+              className="mf-3d px-2.5 sm:px-3"
               render={<Link href="/sign-up" />}
             >
               Start building
-              <HugeiconsIcon icon={ArrowRight02Icon} className="size-3.5" strokeWidth={2} />
+              <HugeiconsIcon
+                icon={ArrowRight02Icon}
+                className="hidden size-3.5 min-[380px]:inline"
+                strokeWidth={2}
+              />
             </Button>
           </div>
         </nav>
       </header>
 
-      <main className="flex flex-1 flex-col">
+      <main className="flex flex-1 flex-col overflow-x-clip">
         {/* ---------- hero ---------- */}
         <section className="relative overflow-hidden border-b">
           <div
@@ -171,61 +177,62 @@ export default function LandingPage() {
             className="pointer-events-none absolute inset-0 [background-image:linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] [background-size:56px_56px] opacity-35 [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_75%)]"
           />
 
-          <div className="relative mx-auto grid w-full max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-12 lg:py-20">
-            <div className="flex flex-col items-start gap-6">
-              <div className="mf-hero-item" style={seqStyle(0, 400, 0)}>
-                <Badge variant="secondary" className="gap-2 px-3 py-1 font-medium">
-                  <span className="size-1.5 rounded-full bg-primary" aria-hidden />
-                  Guided multi-step forms · Conditional logic · Instant summaries
+          <div className="relative mx-auto grid w-full max-w-6xl gap-7 px-4 py-8 sm:gap-10 sm:px-6 sm:py-14 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-12 lg:py-20">
+            <div className="flex min-w-0 flex-col items-start gap-4 sm:gap-5">
+              <div className="mf-hero-item max-w-full" style={seqStyle(0, 360, 0)}>
+                <Badge
+                  variant="secondary"
+                  className="h-auto max-w-full gap-2 px-3 py-1 font-medium"
+                >
+                  <span className="size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
+                  <span className="truncate">Multi-step forms · Instant summaries</span>
                 </Badge>
               </div>
 
               <h1
-                className="mf-hero-item text-balance text-4xl font-semibold leading-[1.06] tracking-tight sm:text-5xl lg:text-[3.35rem]"
-                style={seqStyle(0, 600, 12)}
+                className="mf-hero-item text-balance text-[2.125rem] font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.35rem]"
+                style={seqStyle(0, 520, 10)}
               >
                 Build forms people
                 <span className="block text-primary">actually finish.</span>
               </h1>
 
               <p
-                className="mf-hero-item max-w-lg text-pretty text-base leading-7 text-muted-foreground sm:text-[1.0625rem]"
-                style={seqStyle(90, 500, 8)}
+                className="mf-hero-item max-w-md text-pretty text-[0.9375rem] leading-6 text-muted-foreground sm:text-[1.0625rem] sm:leading-7"
+                style={seqStyle(70, 440, 8)}
               >
-                Design calm, multi-step forms that only ask what applies. Share one link on
-                your site or WhatsApp, review responses live with your team, and automate
-                every follow-up.
+                Smart conditional steps, one clean link, and instant WhatsApp summaries.
               </p>
 
               <div
-                className="mf-hero-item flex w-full flex-col gap-3 sm:w-auto sm:flex-row"
-                style={seqStyle(160, 460, 6)}
+                className="mf-hero-item grid w-full grid-cols-2 gap-2.5 sm:flex sm:w-auto sm:flex-row sm:gap-3"
+                style={seqStyle(130, 400, 6)}
               >
                 <Button
                   nativeButton={false}
                   size="lg"
-                  className="mf-3d"
+                  className="mf-3d h-11 sm:h-10"
                   render={<Link href="/sign-up" />}
                 >
-                  Start building free
+                  Start free
                   <HugeiconsIcon icon={ArrowRight02Icon} className="size-4" strokeWidth={2} />
                 </Button>
                 <Button
                   nativeButton={false}
                   size="lg"
                   variant="outline"
-                  className="mf-3d-outline"
+                  className="mf-3d-outline h-11 sm:h-10"
                   render={<Link href="#workflow" />}
                 >
-                  See how it works
+                  How it works
                 </Button>
               </div>
 
               <div
-                className="mf-hero-item flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted-foreground"
-                style={seqStyle(210, 400, 0)}
+                className="mf-hero-item flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-muted-foreground"
+                style={seqStyle(175, 360, 0)}
               >
-                {["Free to start", "No credit card", "Mobile & WhatsApp ready"].map(
+                {["Free to start", "No credit card", "WhatsApp ready"].map(
                   (item) => (
                     <span key={item} className="flex items-center gap-1.5">
                       <HugeiconsIcon
@@ -240,7 +247,7 @@ export default function LandingPage() {
               </div>
             </div>
 
-            <div className="mf-hero-item w-full min-w-0" style={seqStyle(70, 620, 10, 0.985)}>
+            <div className="mf-hero-item w-full min-w-0" style={seqStyle(60, 560, 10, 0.985)}>
               <HeroStage />
             </div>
           </div>
@@ -248,26 +255,25 @@ export default function LandingPage() {
 
         {/* ---------- bento grid ---------- */}
         <ChoreoSection id="features" className="scroll-mt-16 border-b">
-          <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
+          <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:py-24">
             <div className="max-w-2xl">
               <div className="mf-seq" style={seqStyle(0, 540, 10)}>
                 <p className="text-xs font-semibold uppercase tracking-wider text-primary">
                   Why Magic Forms
                 </p>
-                <h2 className="mt-2 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-                  Everything you need from first question to follow-up
+                <h2 className="mt-2 text-balance text-2xl font-semibold tracking-tight sm:text-3xl lg:text-4xl">
+                  Everything from first question to follow-up
                 </h2>
               </div>
               <p
-                className="mf-seq mt-3 text-pretty text-base leading-7 text-muted-foreground"
+                className="mf-seq mt-2.5 text-pretty text-sm leading-6 text-muted-foreground sm:text-base sm:leading-7"
                 style={seqStyle(80, 460, 6)}
               >
-                Replace clunky single-page surveys and scattered spreadsheets with one calm
-                workspace built for both your team and your tools.
+                One calm workspace for guided forms, live responses, and team workflows.
               </p>
             </div>
 
-            <div className="mt-10">
+            <div className="mt-8 sm:mt-10">
               <BentoGrid />
             </div>
           </div>
@@ -275,26 +281,25 @@ export default function LandingPage() {
 
         {/* ---------- how it works ---------- */}
         <ChoreoSection id="workflow" className="scroll-mt-16 border-b bg-muted/25">
-          <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 lg:py-22">
+          <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:py-22">
             <div className="max-w-xl">
               <div className="mf-seq" style={seqStyle(0, 520, 10)}>
                 <p className="text-xs font-semibold uppercase tracking-wider text-primary">
                   How it works
                 </p>
-                <h2 className="mt-2 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-                  From blank page to live answers in four steps
+                <h2 className="mt-2 text-balance text-2xl font-semibold tracking-tight sm:text-3xl lg:text-4xl">
+                  Live answers in four steps
                 </h2>
               </div>
               <p
-                className="mf-seq mt-3 text-pretty text-base leading-7 text-muted-foreground"
+                className="mf-seq mt-2.5 text-pretty text-sm leading-6 text-muted-foreground sm:text-base sm:leading-7"
                 style={seqStyle(75, 460, 6)}
               >
-                No complex setup or scattered plugins—everything from form builder to
-                delivery logs lives under one roof.
+                From form builder to delivery logs, everything lives under one roof.
               </p>
             </div>
 
-            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
               {WORKFLOW_STEPS.map((item, idx) => (
                 <div
                   key={item.step}
@@ -319,8 +324,8 @@ export default function LandingPage() {
 
         {/* ---------- thoughtful details ---------- */}
         <ChoreoSection id="highlights" className="scroll-mt-16 border-b">
-          <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
-            <div className="mf-seq mb-10 max-w-xl" style={seqStyle(0, 520, 10)}>
+          <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
+            <div className="mf-seq mb-8 max-w-xl sm:mb-10" style={seqStyle(0, 520, 10)}>
               <p className="text-xs font-semibold uppercase tracking-wider text-primary">
                 Built for real workflows
               </p>
@@ -329,11 +334,11 @@ export default function LandingPage() {
               </h2>
             </div>
 
-            <div className="grid gap-8 lg:grid-cols-3">
+            <div className="grid gap-4 sm:gap-6 lg:grid-cols-3 lg:gap-8">
               {HIGHLIGHTS.map((item, idx) => (
                 <div
                   key={item.title}
-                  className="mf-seq mf-lift flex flex-col gap-3 rounded-2xl border bg-muted/20 p-6"
+                  className="mf-seq mf-lift flex flex-col gap-3 rounded-2xl border bg-muted/20 p-5 sm:p-6"
                   style={seqStyle(HIGHLIGHT_DELAYS[idx] ?? 195, 480, 10)}
                 >
                   <div className="flex items-center gap-3">
@@ -354,13 +359,13 @@ export default function LandingPage() {
 
         {/* ---------- developers & MCP ---------- */}
         <ChoreoSection id="developers" className="scroll-mt-16 border-b bg-muted/30">
-          <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:py-24">
-            <div className="flex flex-col gap-4">
+          <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-12 sm:gap-10 sm:px-6 sm:py-16 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:py-24">
+            <div className="flex min-w-0 flex-col gap-4">
               <div className="mf-seq" style={seqStyle(0, 520, 10)}>
                 <p className="text-xs font-semibold uppercase tracking-wider text-primary">
                   Developers &amp; AI Agents
                 </p>
-                <h2 className="mt-2 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
+                <h2 className="mt-2 text-balance text-2xl font-semibold tracking-tight sm:text-3xl lg:text-4xl">
                   Signed webhooks, open REST, and hosted MCP
                 </h2>
               </div>
@@ -368,9 +373,8 @@ export default function LandingPage() {
                 className="mf-seq text-pretty text-sm leading-6 text-muted-foreground sm:text-base sm:leading-7"
                 style={seqStyle(80, 460, 6)}
               >
-                Connect forms to your stack in minutes. Verify HMAC-SHA256 webhook
-                signatures, submit or pull data over REST, or let AI agents create and
-                manage forms directly through your workspace MCP endpoint.
+                Verify signed webhooks, submit over REST, or manage forms directly via
+                your hosted MCP endpoint.
               </p>
               <div
                 className="mf-seq flex flex-wrap gap-2 pt-1"
@@ -402,31 +406,30 @@ export default function LandingPage() {
             aria-hidden
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_120%,var(--primary)_0%,transparent_55%)] opacity-[0.11]"
           />
-          <div className="relative mx-auto flex w-full max-w-3xl flex-col items-center gap-5 px-4 py-20 text-center sm:px-6">
+          <div className="relative mx-auto flex w-full max-w-3xl flex-col items-center gap-5 px-4 py-14 text-center sm:px-6 sm:py-20">
             <div className="mf-seq" style={seqStyle(0, 420, 6)}>
               <Logo size={54} />
             </div>
             <h2
-              className="mf-seq text-balance text-3xl font-semibold tracking-tight sm:text-4xl"
+              className="mf-seq text-balance text-2xl font-semibold tracking-tight sm:text-3xl lg:text-4xl"
               style={seqStyle(55, 540, 10)}
             >
               Ready to launch a better form?
             </h2>
             <p
-              className="mf-seq max-w-md text-pretty text-base leading-7 text-muted-foreground"
+              className="mf-seq max-w-md text-pretty text-sm leading-6 text-muted-foreground sm:text-base sm:leading-7"
               style={seqStyle(115, 460, 6)}
             >
-              Create your workspace in seconds, invite your team, and publish your first
-              guided form today—no credit card required.
+              Create your workspace in seconds and publish your first guided form today.
             </p>
             <div
-              className="mf-seq mt-1 flex flex-col gap-3 sm:flex-row"
+              className="mf-seq mt-1 flex w-full max-w-xs flex-col gap-3 sm:w-auto sm:max-w-none sm:flex-row"
               style={seqStyle(165, 440, 6)}
             >
               <Button
                 nativeButton={false}
                 size="lg"
-                className="mf-3d"
+                className="mf-3d h-11 sm:h-10"
                 render={<Link href="/sign-up" />}
               >
                 Start building free
@@ -436,7 +439,7 @@ export default function LandingPage() {
                 nativeButton={false}
                 size="lg"
                 variant="outline"
-                className="mf-3d-outline"
+                className="mf-3d-outline h-11 sm:h-10"
                 render={<Link href="/sign-in" />}
               >
                 Sign in
@@ -453,10 +456,10 @@ export default function LandingPage() {
           className="pointer-events-none absolute inset-x-0 top-0 h-44 bg-[radial-gradient(55%_100%_at_50%_0%,rgba(20,184,166,0.16),transparent_72%)]"
         />
 
-        <div className="relative mx-auto w-full max-w-6xl px-4 pb-10 pt-14 sm:px-6 lg:pt-16">
-          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
+        <div className="relative mx-auto w-full max-w-6xl px-4 pb-8 pt-12 sm:px-6 sm:pb-10 sm:pt-14 lg:pt-16">
+          <div className="grid grid-cols-1 gap-x-6 gap-y-8 min-[400px]:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr] lg:gap-10">
             {/* Brand & live summary */}
-            <div className="flex flex-col items-start gap-4">
+            <div className="flex flex-col items-start gap-4 min-[400px]:col-span-2 lg:col-span-1">
               <div className="flex items-center gap-3">
                 <Link href="/" className="flex w-fit items-center gap-3">
                   <span className="flex size-9 items-center justify-center rounded-xl bg-white shadow-sm">
