@@ -11,9 +11,9 @@ const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono"
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
-const TITLE = "Magic Forms — forms your whole company can ship";
+const TITLE = "Magic Forms — Build forms people actually finish";
 const DESCRIPTION =
-  "Build multi-step forms with every field type, share one link per form or per workspace, collect submissions, and fire webhooks on every event.";
+  "Design guided multi-step forms with conditional logic, share one link on your site or WhatsApp, review responses live with your team, and trigger webhooks automatically.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

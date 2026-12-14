@@ -1,0 +1,28 @@
+@import "../stageshow-kit/stageshow.css";
+
+/* Magic Forms look tokens mapped from app/globals.css */
+.mf-look .ss-stage {
+  --ss-accent: #0f7b72;
+  --ss-accent-2: #14b8a6;
+  --ss-accent-soft: rgba(15, 123, 114, 0.11);
+  --ss-accent-text: #0b5d56;
+  --ss-font: var(--font-sans), "Inter", system-ui, -apple-system, sans-serif;
+  --ss-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --ss-radius-sm: 6px;
+  --ss-radius-md: 8px;
+  --ss-radius-lg: 10px;
+  --ss-radius-window: 14px;
+  --ss-control: 34px;
+  --ss-row: 28px;
+}
+
+.mf-look .ss-stage[data-theme="dark"] {
+  --ss-accent: #14b8a6;
+  --ss-accent-soft: rgba(20, 184, 166, 0.16);
+  --ss-accent-text: #5eead4;
+  --ss-canvas: #111315;
+  --ss-surface: #181b1e;
+  --ss-chrome: #1c2024;
+  --ss-raised: #22272c;
+  --ss-well: #0b0d0e;
+}
