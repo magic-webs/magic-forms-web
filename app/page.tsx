@@ -607,12 +607,20 @@ export default function LandingPage() {
               </a>{" "}
               product.
             </p>
-            <Link
-              href="#top"
-              className="inline-flex items-center gap-1 text-[#cbd5d9] transition-colors hover:text-white"
-            >
-              Back to top ↑
-            </Link>
+            <div className="flex items-center gap-5">
+              <Link
+                href="/privacy"
+                className="text-[#cbd5d9] transition-colors hover:text-white"
+              >
+                Privacy policy
+              </Link>
+              <Link
+                href="#top"
+                className="inline-flex items-center gap-1 text-[#cbd5d9] transition-colors hover:text-white"
+              >
+                Back to top ↑
+              </Link>
+            </div>
           </div>
         </div>
       </footer>
